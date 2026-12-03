@@ -311,6 +311,10 @@ with tab2:
                 title=f"Top 15 otwarc ({sort_by})",
                 height=520,
             )
+            fig_top.update_yaxes(
+                categoryorder="array",
+                categoryarray=top15.iloc[::-1]["opening"].tolist(),
+            )
             st.plotly_chart(fig_top, use_container_width=True)
 
             scatter_df = filtered.sort_values("total_games", ascending=False).head(300)

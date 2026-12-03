@@ -24,13 +24,13 @@ for line in sys.stdin:
     event, white_elo, black_elo, result, eco, opening, time_ctrl, term, moves = fields[:9]
 
     try:
-        w_elo = int(white_elo)
-        b_elo = int(black_elo)
+        w_elo = int(float(white_elo))
+        b_elo = int(float(black_elo))
         if w_elo < 400 or w_elo > 3500 or b_elo < 400 or b_elo > 3500:
             c_bad_elo += 1
             continue
         avg_elo = (w_elo + b_elo) / 2.0
-    except ValueError:
+    except (ValueError, OverflowError):
         c_bad_elo += 1
         continue
 

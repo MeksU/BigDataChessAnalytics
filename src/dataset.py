@@ -38,6 +38,9 @@ def _find_parquet_files_for_month(month: str) -> list[Path]:
 
 
 def _clean_df_text(df):
+    for col in ("WhiteElo", "BlackElo"):
+        if col in df.columns:
+            df[col] = df[col].astype("Int64")
     for col in TEXT_CLEAN_COLS:
         df[col] = (
             df[col]
